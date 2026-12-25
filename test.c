@@ -28,6 +28,5 @@ int main() {
     int *res1 = twoSum(nums1, 4, 9, &returnSize1);
     printf("[%d,%d]\n", res1[0], res1[1]);
     free(res1);
-    system("pause");
     return 0;
 }
