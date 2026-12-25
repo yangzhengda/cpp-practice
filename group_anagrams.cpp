@@ -1,10 +1,3 @@
-// 字母异位词分组 (LeetCode 49) —— 排序签名法
-// 思路: 字母异位词排序后必定相同, 把排序结果当作 "签名",
-//       签名相同的字符串就分到同一组.
-// 编译: g++ -o group_anagrams group_anagrams.cpp
-
-#include "console_utf8.h"   // Windows 控制台切 UTF-8, 防止中文乱码
-
 #include <algorithm>        // sort
 #include <iostream>
 #include <string>
@@ -25,7 +18,7 @@ public:
             string key = str;                   // 复制一份, 不能直接排序原串
             sort(key.begin(), key.end());       // 排序得到签名
             mp[key].emplace_back(str);          // 签名对应的组里追加原串
-                                                // 若 key 首次出现, mp[key] 会自动创建空 vector
+            // 若 key 首次出现, mp[key] 会自动创建空 vector
         }
 
         // 2. 把哈希表里的所有分组取出来, 组成结果
@@ -37,38 +30,19 @@ public:
     }
 };
 
-// 打印结果, 方便验证
-void printGroups(const vector<vector<string>>& groups) {
+int main() {
+    Solution s;
+    vector<string> strs = {"eat","tea","tan","ate","nat","bat"};
+    auto ans = s.groupAnagrams(strs);
     cout << "[";
-    for (size_t i = 0; i < groups.size(); ++i) {
+    for (const auto& group : ans) {
         cout << "[";
-        for (size_t j = 0; j < groups[i].size(); ++j) {
-            cout << "\"" << groups[i][j] << "\"";
-            if (j + 1 < groups[i].size()) cout << ",";
+        for (int i = 0; i < group.size(); ++i) {
+            if (i != 0) cout << ",";         // 不是第一个才加逗号 (i 为 0 表示第一个元素)
+            cout << "\"" << group[i] << "\"";   // 单词前后加引号
         }
         cout << "]";
-        if (i + 1 < groups.size()) cout << ",";   // 组间逗号
     }
-    cout << "]" << endl;
-}
-
-int main() {
-    Solution sol;
-
-    // 示例 1: 预期 [[bat],[nat,tan],[ate,eat,tea]] (组内/组间顺序任意)
-    vector<string> strs1 = {"eat", "tea", "tan", "ate", "nat", "bat"};
-    cout << "示例 1: ";
-    printGroups(sol.groupAnagrams(strs1));
-
-    // 示例 2: 空字符串自成一组
-    vector<string> strs2 = {""};
-    cout << "示例 2: ";
-    printGroups(sol.groupAnagrams(strs2));
-
-    // 示例 3: 单个字符自成一组
-    vector<string> strs3 = {"a"};
-    cout << "示例 3: ";
-    printGroups(sol.groupAnagrams(strs3));
-
+    cout << "]\n";
     return 0;
 }
